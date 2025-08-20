@@ -1,0 +1,202 @@
+/* ======================
+   Reset & Base
+====================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "JetBrainsMono Nerd Font", monospace;
+  transition: all 200ms ease-in-out;
+}
+
+:root {
+  --bg-dark: #0d0d0d;
+  --bg-darker: #1a1a1a;
+  --text-main: #ccc;
+  --accent: #37ea0b;
+}
+
+body {
+  background: linear-gradient(135deg, var(--bg-dark), var(--bg-darker));
+  color: var(--text-main);
+}
+
+/* ======================
+   Layout
+====================== */
+main {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  align-items: center;
+  position: relative;
+}
+
+/* ======================
+   Header
+====================== */
+header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3rem;
+}
+
+header ul {
+  list-style: none;
+  display: flex;
+}
+
+header a {
+  margin: 0 8px;
+  text-decoration: none;
+  color: var(--text-main);
+  font-size: 1.2rem;
+}
+
+ul > a:hover {
+  color: var(--accent);
+  text-shadow: 0 0 8px var(--accent);
+}
+
+header > a {
+  font-weight: bold;
+}
+
+header > a::after {
+  content: "_";
+  margin-left: 0.1rem;
+  color: var(--accent);
+  animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ======================
+   Hero
+====================== */
+.hero {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex-direction: column;
+  text-align: center;
+}
+
+.hero > h1 {
+  font-size: 8rem;
+  text-transform: uppercase;
+  font-weight: bolder;
+  color: var(--text-main);
+  line-height: 0.9;
+}
+
+/* ======================
+   Bottom Texts
+====================== */
+.hero-bottom {
+  position: absolute;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: var(--text-main);
+  z-index: 10;
+}
+
+/* Desktop (assinatura colada nas margens) */
+.hero-bottom.left {
+  bottom: 1rem;
+  left: 1rem;
+  text-align: left;
+}
+
+.hero-bottom.right {
+  bottom: 1rem;
+  right: 1rem;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.3rem;
+}
+
+/* Get in touch + bolinha */
+#contact {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  font-weight: bold;
+  color: var(--accent);
+}
+
+#contact:hover {
+  text-decoration: underline;
+  text-shadow: 0 0 6px var(--accent);
+}
+
+.greenCircle {
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.3);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ======================
+   Avatar
+====================== */
+#avatar {
+  width: 14rem;
+  height: 15.5rem;
+  object-fit: cover;
+  margin-top: 2rem;
+}
+
+/* ======================
+   Mobile
+====================== */
+@media (max-width: 768px) {
+  .hero > h1 {
+    font-size: 4rem;
+  }
+
+  .hero-bottom.left {
+    bottom: 2rem;
+    left: 2rem;
+  }
+
+  .hero-bottom.right {
+    bottom: 2rem;
+    right: 2rem;
+    align-items: flex-start; /* mais natural no mobile */
+    text-align: left;
+  }
+}
